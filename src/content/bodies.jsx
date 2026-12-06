@@ -130,7 +130,7 @@ export const bodies = {
         <p>martin margiela</p>
         <p>teenage engineering</p>
         <p>casiopea</p>
-        <p>car pei</p>
+        <p>carl pei</p>
         <p>tim rodenbröker</p>
         <p>chan karunamuni</p>
         <p>virgil abloh</p>
@@ -139,7 +139,7 @@ export const bodies = {
         <p>seth mcfarlane</p>
         <p>leo chang</p>
         <p>four tet</p>
-        <p>john kiriakou</p>
+        <p>john coltrane</p>
         <p>doug lemoine</p>
         <p>mike schneider</p>
         <p>FKJ</p>
