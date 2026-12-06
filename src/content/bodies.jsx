@@ -150,7 +150,7 @@ export const bodies = {
       <span style={{ display: "flex", gap: "10px" }}>
         <a href="https://linkedin.com/in/owil/" target="_blank" rel="noreferrer">{"corporate"}</a>
         {/* <a href="https://drive.google.com/file/d/1wnpzDhdp48MtSadvQc9Sbi5i7vKP3uiw/view?usp=sharing" target="_blank" rel="noreferrer">{"pause"}</a> */}
-        <a href="mailto:owilhm@gmail.com" target="_blank" rel="noreferrer">{"hmu"}</a>
+        <a href="mailto:owillhem@icloud.com" target="_blank" rel="noreferrer">{"hmu"}</a>
       </span>
     </>
   ),

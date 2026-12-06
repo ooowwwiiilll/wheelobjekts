@@ -27,6 +27,16 @@
   font-display: swap;
 }
 
+/* The real semibold for the same family: 65 Medium of the Text design. Without
+   it, any weight above 400 was a browser-synthesised fake bold. */
+@font-face {
+  font-family: 'Neue Haas Grotesk Text';
+  src: url('/NHaasGroteskTXPro-65Md.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ── THEME ──
  * /works is pinned to light, like /26. Delete this block to let base.css's
  * prefers-color-scheme flip take over. */
@@ -337,7 +347,8 @@
 
 .wk-panel__features-title {
   margin: 0 0 12px;
-  font-weight: 700;
+  font-size: 13px;   /* body size, same as the description */
+  font-weight: 600;  /* 65 Medium — see the @font-face above */
 }
 
 .wk-panel__features ul {

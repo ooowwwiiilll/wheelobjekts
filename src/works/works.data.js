@@ -203,7 +203,7 @@ const source = [
       {
         type: "features",
         plain: true,
-        title: "interests & idols",
+        title: "interest ++ idols",
         items: [
           "michael stevens vsauce",
           "adam neely",
@@ -232,7 +232,7 @@ const source = [
         type: "links",
         items: [
           { text: "corporate", href: "https://linkedin.com/in/owil/" },
-          { text: "hmu", href: "mailto:owilhm@gmail.com" },
+          { text: "hmu", href: "mailto:owillhem@icloud.com" },
         ],
       },
     ],

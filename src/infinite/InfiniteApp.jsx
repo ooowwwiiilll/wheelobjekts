@@ -190,7 +190,7 @@ export default function InfiniteApp({ isWip = false }) {
         <h1 className="mobile__title">(wob)</h1>
         <div className="mobile__desc2">
           <a href="https://linkedin.com/in/owil/" target="_blank" rel="noreferrer">corporate</a>
-          <a href="mailto:owilhm@gmail.com" target="_blank" rel="noreferrer">hmu</a>
+          <a href="mailto:owillhem@icloud.com" target="_blank" rel="noreferrer">hmu</a>
         </div>
       </div>
 
