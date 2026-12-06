@@ -116,7 +116,8 @@
 
 /* The pairing, inside the name itself: the brand sits in the serif above, the
    qualifier after it in the sans. */
-.wk-row__tail {
+.wk-row__tail,
+.wk-panel__title-tail {
   font-family: var(--wk-sans);
   font-weight: var(--wk-sans-weight);
   letter-spacing: var(--wk-sans-tracking);
@@ -245,6 +246,10 @@
      padding-top at 0 the title sat flush against the sheet's own top edge. */
   margin-top: var(--wk-panel-hero-h);
   padding: var(--wk-panel-pad-y) var(--wk-panel-pad-x) calc(var(--wk-panel-pad-y) * 2);
+  /* On a short panel (blurb + TBU) the sheet used to stop under the text and the
+     slightly greyer glass showed below it as a visible edge. Fill to the bottom. */
+  box-sizing: border-box;
+  min-height: calc(100% - var(--wk-panel-hero-h));
   background: rgb(246, 246, 246);
 }
 

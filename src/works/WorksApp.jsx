@@ -504,7 +504,12 @@ export default function WorksApp() {
           aria-hidden={open ? undefined : true}
         >
           <div className="wk-panel__inner">
-            <h2 className="wk-panel__title" data-wk-reveal>{active?.label}</h2>
+            {/* Same pairing as the list row: brand in the serif, qualifier in the
+                sans. The tail inherits the title's own size, so it scales with it. */}
+            <h2 className="wk-panel__title" data-wk-reveal>
+              {active?.lead}
+              {active?.tail && <span className="wk-panel__title-tail">{" "}{active.tail}</span>}
+            </h2>
             {active?.subtitle ? (
               <p className="wk-panel__sub" data-wk-reveal>{active.subtitle}</p>
             ) : null}
