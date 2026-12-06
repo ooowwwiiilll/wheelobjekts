@@ -134,6 +134,10 @@ export const bodies = {
         <p>tim rodenbröker</p>
         <p>chan karunamuni</p>
         <p>virgil abloh</p>
+        <p>towa tei</p>
+        <p>ikko tanaka</p>
+        <p>james turrell</p>
+        <p>mark rothko</p>
         <p>edouard manet</p>
         <p>brutalism</p>
         <p>seth mcfarlane</p>
