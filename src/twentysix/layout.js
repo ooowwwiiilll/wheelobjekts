@@ -214,7 +214,7 @@ const source = [
     discipline: "visual arts",
     cat: "A",
     blurb:
-      "an edgy printmaking gallery, studio and coffee shop in ha noi, celebrating vietnam's propaganda and renewal period through traditional & contemporary paintings.",
+      "an edgy printmaking gallery, studio and coffee shop in ha noi, commemorating vietnam's propaganda and renewal period through traditional & contemporary paintings.",
     hero: "/sthuy_web.webp",
     body: [],
   },

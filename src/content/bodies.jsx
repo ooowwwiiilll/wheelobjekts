@@ -143,6 +143,8 @@ export const bodies = {
         <p>seth mcfarlane</p>
         <p>leo chang</p>
         <p>four tet</p>
+        <p>jumping buddha</p>
+        <p>the suits</p>
         <p>john coltrane</p>
         <p>doug lemoine</p>
         <p>mike schneider</p>

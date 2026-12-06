@@ -391,12 +391,9 @@
   letter-spacing: var(--wk-sans-tracking);
 }
 
-.wk-panel__links a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
+/* Every inline link in the panel — the X handles and corporate / hmu — shares
+   one style, so they can never drift apart again. */
+.wk-panel__links a,
 .wk-panel__blurb a {
   color: inherit;
   font-weight: 700;

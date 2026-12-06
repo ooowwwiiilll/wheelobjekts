@@ -22,7 +22,7 @@ const source = [
     id: "13",
     label: "KFC Global",
     lead: "KFC",
-    color: "#BE2A2A",
+    color: "#D93A2B",
     subtitle: "nothing beats the original",
     discipline: "design system • digital channel rebrand",
     blurb: "a global multi-brand design system overhaul under Yum! Brands.",
@@ -32,7 +32,7 @@ const source = [
   {
     id: "6",
     label: "Okuri",
-    color: "#D93A2B",
+    color: "#BE2A2A",
     subtitle: "overengineered himekuri calendar",
     discipline: "visual arts • utility",
     blurb:
@@ -138,7 +138,7 @@ const source = [
     subtitle: "art gallery & coffee",
     discipline: "visual arts",
     blurb:
-      "an edgy printmaking gallery, studio and coffee shop in ha noi, celebrating vietnam's propaganda and renewal period through traditional & contemporary paintings.",
+      "an edgy printmaking gallery, studio and coffee shop in ha noi, commemorating vietnam's propaganda and renewal period through traditional & contemporary paintings.",
     hero: "/sthuy_web.webp",
     body: [],
   },
@@ -223,6 +223,8 @@ const source = [
           "seth mcfarlane",
           "leo chang",
           "four tet",
+          "jumping buddha",
+          "the suits",
           "john coltrane",
           "doug lemoine",
           "mike schneider",
