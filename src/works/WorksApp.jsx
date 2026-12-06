@@ -443,26 +443,35 @@ export default function WorksApp() {
     <main className="wk-main" style={cssVars()}>
       {/* everything that blurs while the sidebar is open */}
       <div className="wk-page" ref={pageRef}>
-        <ul className="wk-list">
-          {projects.map((p) => (
-            <li
-              className="wk-row"
-              key={p.id}
-              style={p.color ? { "--wk-hover": p.color } : undefined}
-            >
-              <button
-                className="wk-row__hit"
-                data-id={p.id}
-                onClick={() => openPanel(p)}
-              >
-                <span className="wk-row__title">
-                  {p.lead}
-                  {p.tail && <span className="wk-row__tail">{" "}{p.tail}</span>}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        {/* Projects up top; anything marked pinBottom (OWILLHEM) sits in its own
+            list pushed to the far bottom of the fold, with the free space between
+            as the spacer. Both lists use .wk-row/.wk-row__hit, so the hover hit-test
+            and the row measuring pick up every row in either list. */}
+        {[projects.filter((p) => !p.pinBottom), projects.filter((p) => p.pinBottom)].map(
+          (group, gi) =>
+            group.length ? (
+              <ul className={gi ? "wk-list wk-list--bottom" : "wk-list"} key={gi}>
+                {group.map((p) => (
+                  <li
+                    className="wk-row"
+                    key={p.id}
+                    style={p.color ? { "--wk-hover": p.color } : undefined}
+                  >
+                    <button
+                      className="wk-row__hit"
+                      data-id={p.id}
+                      onClick={() => openPanel(p)}
+                    >
+                      <span className="wk-row__title">
+                        {p.lead}
+                        {p.tail && <span className="wk-row__tail">{" "}{p.tail}</span>}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null
+        )}
       </div>
 
       <div
@@ -502,6 +511,9 @@ export default function WorksApp() {
             {active?.blurb ? (
               <p className="wk-panel__blurb" data-wk-reveal>{active.blurb}</p>
             ) : null}
+            {active?.tbu ? (
+              <p className="wk-panel__blurb" data-wk-reveal>TBU</p>
+            ) : null}
 
             <dl className="wk-panel__facts" data-wk-reveal>
               {(active?.facts ?? []).map(([k, v]) => (
@@ -529,11 +541,24 @@ export default function WorksApp() {
                   }
                   if (block.type === "features") {
                     return (
-                      <div className="wk-panel__features" key={key} data-wk-reveal>
+                      <div
+                        className={`wk-panel__features${block.plain ? " wk-panel__features--plain" : ""}`}
+                        key={key}
+                        data-wk-reveal
+                      >
                         <p className="wk-panel__features-title">{block.title}</p>
                         <ul>
                           {block.items.map((item) => <li key={item}>{item}</li>)}
                         </ul>
+                      </div>
+                    );
+                  }
+                  if (block.type === "links") {
+                    return (
+                      <div className="wk-panel__links" key={key} data-wk-reveal>
+                        {block.items.map((l) => (
+                          <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.text}</a>
+                        ))}
                       </div>
                     );
                   }

@@ -32,6 +32,7 @@ const source = [
   {
     id: "6",
     label: "Okuri",
+    color: "#D93A2B",
     subtitle: "Overengineered himekuri calendar",
     discipline: "Visual arts • Utility",
     blurb:
@@ -85,7 +86,7 @@ const source = [
   {
     id: "10",
     label: "Blooms The Chemist",
-    color: "#B5B5B5",
+    color: "#1B3A8C",
     lead: "Blooms",
     subtitle: "",
     discipline: "Web development",
@@ -110,6 +111,7 @@ const source = [
     id: "12",
     label: "Telkomsel Enterprise",
     lead: "Telkomsel",
+    color: "#6E3FA3",
     subtitle: "Ted",
     discipline: "Product design",
     blurb:
@@ -120,6 +122,7 @@ const source = [
   {
     id: "3",
     label: "GoPay",
+    color: "#00AA13",
     subtitle: "",
     discipline: "Product design",
     blurb:
@@ -130,7 +133,7 @@ const source = [
   {
     id: "8",
     label: "Thanh Uy Art & Coffee",
-    color: "#8C8C8C",
+    color: "#E8742A",
     lead: "Thanh Uy",
     subtitle: "Art gallery & coffee",
     discipline: "Visual arts",
@@ -173,6 +176,67 @@ const source = [
     hero: "/sfast_web.webp",
     body: [],
   },
+  {
+    id: "7",
+    label: "OWILLHEM",
+    pinBottom: true,
+    color: "#8C8C8C",
+    subtitle: "",
+    discipline: "",
+    blurb: "",
+    hero: "/wob_thumb.webp",
+    body: [],
+    // Copied verbatim from the main site's about body (content/bodies.jsx id 7).
+    // Wording and casing deliberately untouched — do not sentence-case this one.
+    content: [
+      { type: "para", parts: ["currently at aleph-labs ++ AKQA."] },
+      {
+        type: "para",
+        parts: [
+          "an asian unorthodox-generalist wannabe. obsessed in cross-functioning avant-garde-post-modern-fine-arts with tech innovations.",
+        ],
+      },
+      {
+        type: "para",
+        parts: ["paid professional at 16, worked full-time at 18, dropped out of college at 21,5."],
+      },
+      {
+        type: "features",
+        plain: true,
+        title: "interests & idols",
+        items: [
+          "michael stevens vsauce",
+          "adam neely",
+          "martin margiela",
+          "teenage engineering",
+          "casiopea",
+          "car pei",
+          "tim rodenbröker",
+          "chan karunamuni",
+          "virgil abloh",
+          "edouard manet",
+          "brutalism",
+          "seth mcfarlane",
+          "leo chang",
+          "four tet",
+          "john kiriakou",
+          "doug lemoine",
+          "mike schneider",
+          "FKJ",
+          "r/deGoogle",
+          "black mirror",
+          "chick corea",
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          { text: "corporate", href: "https://linkedin.com/in/owil/" },
+          { text: "hmu", href: "mailto:owilhm@gmail.com" },
+        ],
+      },
+    ],
+  },
 ];
 // Fold the shared registry in once, at module load, so nothing looks it up per render.
 export const projects = source
@@ -184,6 +248,9 @@ export const projects = source
       ...p,
       meta,
       lead,
+      // No detail content yet (no `content`, empty `body`) -> the panel adds "TBU"
+      // under the description. Disappears on its own once media or content is added.
+      tbu: !p.content && !(p.body && p.body.length),
       // the qualifier: whatever the serif half leaves behind
       tail: p.lead ? p.label.slice(p.lead.length).trim() : "",
       // the sidebar's fact rows, empties dropped so a sparse project shows no holes

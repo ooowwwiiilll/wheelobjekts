@@ -53,6 +53,10 @@
 .wk-page {
   position: relative;
   height: 100%;
+  /* Column, so .wk-list--bottom can take margin-top:auto and sit on the bottom
+     edge of the fold, with the leftover height as the spacer above it. */
+  display: flex;
+  flex-direction: column;
   transform-origin: 50% 50%;
   will-change: filter, transform;
 }
@@ -67,6 +71,10 @@
      centring in the fold. The rules therefore run the full content width. */
   margin: 0;
   padding: var(--wk-pad);
+}
+
+.wk-list--bottom {
+  margin-top: auto;
 }
 
 .wk-row {
@@ -344,6 +352,33 @@
   position: absolute;
   left: 0;
   color: var(--wk-muted);
+}
+
+/* A list with no bullets — the about panel's "interests & idols" is plain stacked
+   lines on the main site, so it stays that way here. */
+.wk-panel__features--plain li {
+  padding-left: 0;
+  margin-top: 4px;
+}
+
+.wk-panel__features--plain li::before { content: none; }
+
+/* A row of plain links, spaced as on the main site (10px). */
+.wk-panel__links {
+  display: flex;
+  gap: 10px;
+  margin: 26px 0 0;
+  font-family: var(--wk-sans);
+  font-weight: var(--wk-sans-weight);
+  font-size: 13px;
+  line-height: var(--wk-sans-leading);
+  letter-spacing: var(--wk-sans-tracking);
+}
+
+.wk-panel__links a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .wk-panel__blurb a {
