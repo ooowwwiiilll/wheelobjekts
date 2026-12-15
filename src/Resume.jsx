@@ -13,7 +13,7 @@ export default function Resume() {
 
   useEffect(() => {
     const renderPDF = async () => {
-      const pdf = await pdfjsLib.getDocument('/Res26.pdf').promise;
+      const pdf = await pdfjsLib.getDocument('/Res27.pdf').promise;
       const container = canvasContainerRef.current;
       container.innerHTML = '';
 
@@ -87,7 +87,7 @@ export default function Resume() {
         <div className="resume__pages" ref={canvasContainerRef} />
       </div>
       <a
-        href="/Res26.pdf"
+        href="/Res27.pdf"
         download="OWillhem_Resume.pdf"
         className="resume__download"
       >

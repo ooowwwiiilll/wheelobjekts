@@ -29,5 +29,7 @@
 wip-data.json
 Res26.pdf
 public/Res26.pdf
+Res27.pdf
+public/Res27.pdf
 # build output — Vercel rebuilds from source, no need to commit it
 dist/
