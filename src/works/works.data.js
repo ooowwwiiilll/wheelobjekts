@@ -23,7 +23,7 @@ const source = [
     label: "KFC Global",
     lead: "KFC",
     color: "#D93A2B",
-    subtitle: "nothing beats the original",
+    subtitle: "NOTHING BEATS THE ORIGINAL",
     discipline: "design system • digital channel rebrand",
     blurb: "a global multi-brand design system overhaul under Yum! Brands.",
     hero: "/skfc_thumb.webp",
@@ -43,10 +43,22 @@ const source = [
     // video, the core-features list, the X shoutout with both links, and the App
     // Store CTA — not just a blurb and a pile of images. `content` takes over from
     // `body` when present; every other project still uses the plain `body` array.
-    // Order is the main site's, beat for beat: video, core features, imagery, the
-    // X shoutout, then the feature-nomination shot, then the CTA last.
     content: [
       { type: "media", src: "/xokuri_web.mp4" },
+      {
+        type: "para",
+        parts: [
+          "celebrate this oriental tradition by bringing it into digital WITHOUT overdoing it, especially with the rise of generated designs and overused skeuomorphism design in recent times. i'm super careful to mimic the real life tendencies and feel of a paper calendar.",
+        ],
+      },
+      { type: "media", src: "/okuri_wall_web.webp" },
+      {
+        type: "para",
+        parts: [
+          "a paper calendar is not something that we usually carry around everywhere. we put it in a corner on our space. it holds important information that is glanceable. we can always return to it when needing a comprehensive detail, usually we hang it on a wall. likewise, i wanna hang OKURI to our wall(paper) via iOS widgets. so literally, they're both on the WALL. the goal is to make OKURI subtle yet pleasant and meaningful without getting in the way. let it blend in in the background. and when you return, spark a dash of joy (wow dramatic).",
+        ],
+      },
+      { type: "media", src: "/duokuri1_web.webp" },
       {
         type: "features",
         title: "core features",
@@ -60,7 +72,6 @@ const source = [
           "skin editions a.k.a. themes, new each month",
         ],
       },
-      { type: "media", src: "/duokuri1_web.webp" },
       { type: "media", src: "/okuri_hands_web.webp" },
       { type: "media", src: "/wn3_web.webp" },
       {
@@ -184,7 +195,7 @@ const source = [
     subtitle: "",
     discipline: "",
     blurb: "",
-    hero: "/wob_thumb.webp",
+    hero: "/wob_metal_web.webp",
     body: [],
     // Copied verbatim from the main site's about body (content/bodies.jsx id 7).
     // Wording and casing deliberately untouched — do not sentence-case this one.
@@ -239,6 +250,8 @@ const source = [
         items: [
           { text: "corporate", href: "https://linkedin.com/in/owil/" },
           { text: "hmu", href: "mailto:owillhem@icloud.com" },
+          { text: "internet1", href: "https://www.instagram.com/owillhem/" },
+          { text: "internet2", href: "https://x.com/seek____null" },
         ],
       },
     ],
