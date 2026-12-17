@@ -41,8 +41,7 @@ export const PAGE = {
 // height, and the page does not scroll — /works is one fold.
 export const LIST = {
   rowH: 62,          // one project row, px
-  fontSize: 48,      // project title size, px
-  tracking: "0.005em",
+  fontSize: 48,      // project title size, px — the sans; the serif scales off it
 };
 
 // ── THE 1×1 CURSOR CHIP ─────────────────────────────────────────────────────
@@ -118,17 +117,26 @@ export const EASE = {
 };
 
 // ── TYPE ────────────────────────────────────────────────────────────────────
-// The pairing as asked: Exposure in the serif slot, Neue Haas Grotesk Text in the sans.
+// The pairing as asked: Common Serif in the serif slot, Neue Haas Grotesk Text in the sans.
 // `serif` is what the project list and the panel title are set in. `sans` is
 // everything else — sub, blurb, facts, close. Season Serif sits behind it
 // in the stack, from the question about the face on your device; the .otf is loaded.
 export const TYPE = {
   sans: "'Neue Haas Grotesk Text', 'Helvetica Neue', Helvetica, Arial, sans-serif",
-  serif: "'Exposure', 'Season Serif', Georgia, serif",
+  serif: "'Common Serif', 'Exposure', 'Season Serif', Georgia, serif",
 };
 
 // The sans config as specified: line height 100%, letter spacing -2%.
 // Sizes are left exactly as they were — only leading and tracking change.
+// The serif next to it. `scale` is measured, not eyed: Common Serif's capitals are
+// 0.668em tall against the sans' 0.744em, so 0.744 / 0.668 makes them equal. They
+// also hang 0.011em under the baseline, which the sans is dropped to meet (works.css).
+export const SERIF = {
+  weight: 500,
+  scale: 1.114,
+  tracking: "-0.01em",
+};
+
 export const SANS = {
   weight: 400,
   leading: 1,
@@ -148,8 +156,7 @@ export function cssVars() {
     "--wk-gutter": `${GRID.gutter}px`,
 
     "--wk-row-h": `${LIST.rowH}px`,
-    "--wk-row-size": `${LIST.fontSize}px`,
-    "--wk-row-tracking": LIST.tracking,
+    "--wk-row-size": `${LIST.fontSize * SERIF.scale}px`,
 
     "--wk-chip-size": `${CHIP.size}px`,
     "--wk-chip-radius": `${CHIP.radius}px`,
@@ -176,6 +183,9 @@ export function cssVars() {
 
     "--wk-serif": TYPE.serif,
     "--wk-sans": TYPE.sans,
+    "--wk-serif-weight": String(SERIF.weight),
+    "--wk-serif-scale": String(SERIF.scale),
+    "--wk-serif-tracking": SERIF.tracking,
     "--wk-sans-weight": String(SANS.weight),
     "--wk-sans-leading": String(SANS.leading),
     "--wk-sans-tracking": SANS.tracking,

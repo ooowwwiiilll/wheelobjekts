@@ -17,6 +17,15 @@
   font-display: swap;
 }
 
+/* The display serif: a variable font, used at Medium. */
+@font-face {
+  font-family: 'Common Serif';
+  src: url('/CommonSerifNoIdeasVF-VF.otf') format('opentype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* The sans, taken from your Mac and self-hosted next to the serifs
    so it renders for everyone, not just machines with it installed. */
 @font-face {
@@ -119,7 +128,8 @@
 .wk-row__title {
   font-family: var(--wk-serif);
   font-size: var(--wk-row-size);
-  letter-spacing: var(--wk-row-tracking);
+  font-weight: var(--wk-serif-weight);
+  letter-spacing: var(--wk-serif-tracking);
   line-height: 1;
   text-transform: uppercase;
 }
@@ -128,6 +138,10 @@
    qualifier after it in the sans. */
 .wk-row__tail,
 .wk-panel__title-tail {
+  /* back to the sans' own size, and down onto the serif's baseline */
+  font-size: calc(1em / var(--wk-serif-scale));
+  position: relative;
+  top: 0.012em;
   font-family: var(--wk-sans);
   font-weight: var(--wk-sans-weight);
   letter-spacing: var(--wk-sans-tracking);
@@ -272,10 +286,10 @@
 
 .wk-panel__title {
   font-family: var(--wk-serif);
-  font-size: 30px;
-  font-weight: 400;
+  font-size: calc(30px * var(--wk-serif-scale));
+  font-weight: var(--wk-serif-weight);
   line-height: 1.05;
-  letter-spacing: 0.005em;
+  letter-spacing: var(--wk-serif-tracking);
   text-transform: uppercase;
   margin: 0;
 }
