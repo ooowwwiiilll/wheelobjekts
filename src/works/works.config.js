@@ -118,14 +118,13 @@ export const EASE = {
 };
 
 // ── TYPE ────────────────────────────────────────────────────────────────────
-// The pairing as asked: Common Serif in the serif slot (on trial — put 'Exposure'
-// back at the front of the stack to undo), Neue Haas Grotesk Text in the sans.
+// The pairing as asked: Exposure in the serif slot, Neue Haas Grotesk Text in the sans.
 // `serif` is what the project list and the panel title are set in. `sans` is
 // everything else — sub, blurb, facts, close. Season Serif sits behind it
 // in the stack, from the question about the face on your device; the .otf is loaded.
 export const TYPE = {
   sans: "'Neue Haas Grotesk Text', 'Helvetica Neue', Helvetica, Arial, sans-serif",
-  serif: "'Common Serif', 'Season Serif', Georgia, serif",
+  serif: "'Exposure', 'Season Serif', Georgia, serif",
 };
 
 // The sans config as specified: line height 100%, letter spacing -2%.
