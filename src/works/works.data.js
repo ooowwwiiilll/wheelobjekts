@@ -48,7 +48,7 @@ const source = [
       {
         type: "para",
         parts: [
-          "celebrate this oriental tradition by bringing it into digital WITHOUT overdoing it, especially with the rise of generated designs and overused skeuomorphism design in recent times. i'm super careful to mimic the real life tendencies and feel of a paper calendar.",
+          "i'm celebrating this oriental tradition by bringing it into digital, WITHOUT overdoing it, especially now, with the rise of generated designs and overused skeuomorphism. so i'm super careful to mimic the real-life tendencies and feel of a paper calendar.",
         ],
       },
       { type: "media", src: "/okuri_wall_web.webp" },

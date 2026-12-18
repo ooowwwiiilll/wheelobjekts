@@ -298,55 +298,37 @@ export default function WorksApp() {
     };
     const reveals = [...el.querySelectorAll("[data-wk-reveal]")];
 
-    // THE morph, chip → sidebar. Opening plays it forwards; closing plays this very
-    // timeline backwards, so the two cannot drift apart. `from` is the chip end of
-    // it: omitted on open (start from wherever the chip is), given on close.
-    const morph = (copy, from) => {
+    // THE morph, chip → sidebar.
+    const morph = (copy) => {
       const r = panelRect();
       const t = gsap.timeline();
-      const add = (target, start, end) =>
-        (from ? t.fromTo(target, start, end, 0) : t.to(target, end, 0));
       // The box springs; the hero band does NOT — easing the shape with the same
       // overshoot makes the image band visibly wobble.
-      add(el, from?.box, {
+      t.to(el, {
         x: r.x, y: r.y, width: r.w, height: r.h, scale: 1, autoAlpha: 1,
         duration: dur(MOTION.morph), ease: EASE.box,
-      });
-      add(media, { height: CHIP.size, y: 0 }, {
-        height: PANEL.heroH, y: from?.heroY ?? 0,
-        duration: dur(MOTION.morph), ease: EASE.shape,
-      });
-      // The copy's sheet rides the hero's bottom edge. The chip is taller than the
-      // hero band, so left in place the sheet would cover the foot of the chip.
-      add(scroller, { y: CHIP.size - PANEL.heroH }, {
-        y: 0, duration: dur(MOTION.morph), ease: EASE.shape,
-      });
-      add(pageRef.current, { filter: "blur(0px)", scale: 1 }, {
-        filter: `blur(${UNDERLAY.blur}px)`, scale: UNDERLAY.scale,
-        duration: dur(MOTION.morph), ease: EASE.in,
-      });
-      add(scrimRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: dur(MOTION.morph) });
-      // Closed part-way down the copy: wind the sheet back to the top as it shrinks,
-      // or it would still be covering the hero when the box is a chip again.
-      if (from?.scroll) {
-        add(scroller, { scrollTop: 0 }, {
-          scrollTop: from.scroll, duration: dur(MOTION.morph), ease: EASE.shape,
-        });
-      }
-      t.fromTo(copy, appearFrom, { ...appearTo, ease: EASE.in,
-        duration: dur(MOTION.content), stagger: dur(MOTION.stagger) },
-        dur(MOTION.contentDelay));
-      // The glass is a CSS transition on --open. It fades up WITH the box, so on the
-      // way back it goes when the box starts to move: at this same mark, reversed.
-      t.call(() => { if (!openRef.current) el.classList.remove("--open"); },
-        null, dur(MOTION.morph));
+      }, 0)
+        .to(media, {
+          height: PANEL.heroH, y: 0,
+          duration: dur(MOTION.morph), ease: EASE.shape,
+        }, 0)
+        // The copy's sheet rides the hero's bottom edge. The chip is taller than the
+        // hero band, so left in place the sheet would cover the foot of the chip.
+        .to(scroller, { y: 0, duration: dur(MOTION.morph), ease: EASE.shape }, 0)
+        .to(pageRef.current, {
+          filter: `blur(${UNDERLAY.blur}px)`, scale: UNDERLAY.scale,
+          duration: dur(MOTION.morph), ease: EASE.in,
+        }, 0)
+        .to(scrimRef.current, { autoAlpha: 1, duration: dur(MOTION.morph) }, 0)
+        .fromTo(copy, appearFrom, { ...appearTo, ease: EASE.in,
+          duration: dur(MOTION.content), stagger: dur(MOTION.stagger) },
+          dur(MOTION.contentDelay));
       return t;
     };
 
     if (open) {
       tl.current?.kill();
       morphing();
-      el.style.transitionTimingFunction = "";
       scroller.style.contentVisibility = "";
       scroller.scrollTop = 0;
       gsap.set(scroller, { y: media.offsetHeight - PANEL.heroH });
@@ -357,15 +339,16 @@ export default function WorksApp() {
     // Closing. Nothing to collapse if the panel was never opened (first mount).
     if (!hasOpened.current) return;
 
-    // React has just dropped --open, which would hide the copy and start the glass
-    // fading at once. Put it back before anything measures layout; the timeline
-    // removes it at the right moment, and the glass leaves on the mirrored curve.
-    el.classList.add("--open");
-    el.style.transitionTimingFunction = "cubic-bezier(0.75, 0, 0.75, 0.9)";
+    // Everything leaves at once, the moment it's asked: box, hero, sheet, page blur,
+    // scrim and glass all start together on the same curves the opening arrives
+    // on, and the copy fades inside that same first beat. Played strictly
+    // backwards instead, the copy had to clear before the box could move and the
+    // spring wound up before collapsing — a pause, then a second step.
+    // Dropping --open already started the glass fading; the copy is held painted
+    // (it would otherwise vanish on the spot) until the box is a chip again.
     scroller.style.contentVisibility = "visible";
 
     const landed = () => {
-      el.classList.remove("--open");
       scroller.style.contentVisibility = "";
       scroller.scrollTop = 0;
       const done = () => {
@@ -391,36 +374,32 @@ export default function WorksApp() {
       }).add(done);
     };
 
-    // Still opening: turn the running timeline around where it is.
-    const opening = tl.current;
-    if (opening?.isActive()) {
-      if (opening.time() <= dur(MOTION.morph)) el.classList.remove("--open");
-      opening.eventCallback("onReverseComplete", landed);
-      opening.reverse();
-      return;
-    }
-
-    // Only the copy that can be seen takes part. Lines below the fold would fade
-    // first, unseen, and read as a pause between the key press and the box moving.
-    const view = el.getBoundingClientRect();
-    const inView = (n) => {
-      const b = n.getBoundingClientRect();
-      return b.height > 0 && b.bottom > view.top && b.top < view.bottom;
-    };
-    const seen = reveals.filter(inView);
-    const back = chipRect(pointer.current.x, pointer.current.y);
-    const from = {
-      box: { x: back.x, y: back.y, width: back.w, height: back.h, scale: 1, autoAlpha: 1 },
-      heroY: gsap.getProperty(media, "y"),
-      scroll: scroller.scrollTop,
-    };
-    opening?.kill();
+    // Works from wherever things are, so closing mid-open simply heads back.
+    tl.current?.kill();
     morphing();
-    gsap.set(reveals.filter((n) => !seen.includes(n)), { autoAlpha: 0 });
-    const t = morph(seen, from);
-    t.eventCallback("onReverseComplete", landed);
-    t.progress(1, true).reverse();
-    tl.current = t;
+    const back = chipRect(pointer.current.x, pointer.current.y);
+    tl.current = gsap.timeline({ onComplete: landed })
+      .to(reveals, {
+        autoAlpha: 0, y: MOTION.lift, filter: `blur(${MOTION.blur}px)`,
+        duration: dur(MOTION.content) / 2, ease: EASE.in,
+      }, 0)
+      .to(el, {
+        x: back.x, y: back.y, width: back.w, height: back.h, scale: 1, autoAlpha: 1,
+        duration: dur(MOTION.morph), ease: EASE.box,
+      }, 0)
+      .to(media, {
+        height: CHIP.size, y: 0,
+        duration: dur(MOTION.morph), ease: EASE.shape,
+      }, 0)
+      .to(scroller, {
+        y: CHIP.size - PANEL.heroH, scrollTop: 0,
+        duration: dur(MOTION.morph), ease: EASE.shape,
+      }, 0)
+      .to(pageRef.current, {
+        filter: "blur(0px)", scale: 1,
+        duration: dur(MOTION.morph), ease: EASE.in,
+      }, 0)
+      .to(scrimRef.current, { autoAlpha: 0, duration: dur(MOTION.morph) }, 0);
   }, [open, mobile, ready]);
 
   // ── hero parallax ─────────────────────────────────────────────────────────

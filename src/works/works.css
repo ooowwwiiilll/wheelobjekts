@@ -297,11 +297,12 @@
 /* Sizes untouched; weight, leading and tracking come from SANS in works.config.js
    — 65 Medium, 90% line height, -2% letter spacing. */
 .wk-panel__sub {
+  text-transform: uppercase;   /* always caps, whatever the data says */
   font-family: var(--wk-sans);
   font-weight: var(--wk-sans-weight);
   font-size: 12px;
   line-height: var(--wk-sans-leading);
-  letter-spacing: var(--wk-sans-tracking);
+  letter-spacing: var(--wk-body-tracking);
   color: var(--wk-muted);
   margin: 8px 0 0;
 }
@@ -311,7 +312,7 @@
   font-weight: var(--wk-sans-weight);
   font-size: 13px;
   line-height: var(--wk-sans-leading);
-  letter-spacing: var(--wk-sans-tracking);
+  letter-spacing: var(--wk-body-tracking);
   margin: 22px 0 0;
 }
 
@@ -355,7 +356,7 @@
   font-weight: var(--wk-sans-weight);
   font-size: 13px;
   line-height: var(--wk-sans-leading);
-  letter-spacing: var(--wk-sans-tracking);
+  letter-spacing: var(--wk-body-tracking);
   margin: 26px 0 0;
 }
 
@@ -402,7 +403,7 @@
   font-weight: var(--wk-sans-weight);
   font-size: 13px;
   line-height: var(--wk-sans-leading);
-  letter-spacing: var(--wk-sans-tracking);
+  letter-spacing: var(--wk-body-tracking);
 }
 
 /* Every inline link in the panel — the X handles and corporate / hmu — shares
@@ -426,7 +427,7 @@
   font-weight: var(--wk-sans-weight);
   font-size: 12px;
   line-height: var(--wk-sans-leading);
-  letter-spacing: var(--wk-sans-tracking);
+  letter-spacing: var(--wk-body-tracking);
   text-decoration: none;
   transition: opacity 0.3s ease;
 }

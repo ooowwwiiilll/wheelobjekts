@@ -40,7 +40,7 @@ export const PAGE = {
 // Rows stack from the top margin down. They are NOT distributed to fill the
 // height, and the page does not scroll — /works is one fold.
 export const LIST = {
-  rowH: 62,          // one project row, px
+  rowH: 68,          // one project row, px
   fontSize: 48,      // project title size, px — the sans; the serif scales off it
 };
 
@@ -139,8 +139,9 @@ export const SERIF = {
 
 export const SANS = {
   weight: 400,
-  leading: 1,
-  tracking: "-0.02em",
+  leading: 1.4,           // line height in running copy: 140%
+  tracking: "-0.02em",   // the sans in the titles
+  bodyTracking: "0em",     // letter spacing in running copy
 };
 
 // ── config → CSS custom properties ──────────────────────────────────────────
@@ -189,5 +190,6 @@ export function cssVars() {
     "--wk-sans-weight": String(SANS.weight),
     "--wk-sans-leading": String(SANS.leading),
     "--wk-sans-tracking": SANS.tracking,
+    "--wk-body-tracking": SANS.bodyTracking,
   };
 }
